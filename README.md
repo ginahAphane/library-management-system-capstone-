@@ -1,6 +1,6 @@
 # Alexandra Community Library - Library Management System
 SDG 4: Quality Education
-Solo Capstone by [YOUR FULL NAME] — Alexandra, Gauteng
+Solo Capstone by Aphane Ginah — Alexandra, Gauteng
 
 ## Live Links
 Frontend: [paste your Vercel link when you have it]
