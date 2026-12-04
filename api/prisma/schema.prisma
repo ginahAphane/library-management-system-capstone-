@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATRON
+  LIBRARIAN
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(PATRON)
+  reviews   Review[]
+  borrows   Borrow[]
+  bookings  Booking[]
+  readingList ReadingList[]
+  createdAt DateTime @default(now())
+}
+
+model Genre {
+  id    String @id @default(cuid())
+  name  String @unique
+  books Book[]
+}
+
+model Book {
+  id          String   @id @default(cuid())
+  title       String
+  author      String
+  isbn        String   @unique
+  publishedYr Int
+  genreId     String
+  genre       Genre    @relation(fields: [genreId], references: [id])
+  reviews     Review[]
+  borrows     Borrow[]
+  readingList ReadingList[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model ReadingList {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id])
+  createdAt DateTime @default(now())
+  @@unique([userId, bookId])
+}
+
+model Borrow {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  bookId     String
+  book       Book     @relation(fields: [bookId], references: [id])
+  dueDate    DateTime
+  returnDate DateTime?
+  status     String   @default("PENDING")
+  fine       Float    @default(0)
+  streak     Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  space     String
+  date      String
+  startTime String
+  endTime   String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+}
