@@ -1,3 +1,4 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateGenreDto } from './create-genre.dto';
-export class UpdateGenreDto extends PartialType(CreateGenreDto) {}
+import { IsOptional, IsString } from 'class-validator';
+export class UpdateGenreDto {
+  @IsString() @IsOptional() name?: string;
+}
