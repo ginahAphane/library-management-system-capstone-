@@ -5,4 +5,4 @@ export class UpdateBookDto {
   @IsString() @IsOptional() isbn?: string;
   @IsInt() @IsOptional() publishedYr?: number;
   @IsString() @IsOptional() genreId?: string;
-}
+} 
