@@ -8,7 +8,7 @@ In Alexandra, getting to a library shouldn't be hard. This app lets our communit
 
 ---
 
-## 🔗 Live Links
+## Live Links
 
 **Frontend:** https://library-management-system-capstone-azure.vercel.app
 **Backend:** https://library-management-system-capstone-4.onrender.com
@@ -26,26 +26,29 @@ No need to sign up, just log in:
 | Librarian / Admin | librarian@test.com | password123 |
 | Member / User | user@test.com | password123 |
 
-**Tip:** Log in as Librarian to see the Admin Dashboard. Log in as User to see Reading List + Borrowing.
+Tip: Log in as Librarian to see the Admin Dashboard. Log in as User to see Reading List + Borrowing.
 
 ---
 
 ## ✨ What It Can Do
 
 ### For Everyone:
-- 🔍 **Catalog Search** — Find books by title, author, or genre in seconds
-- 📖 **Reading List** — Save books you want to read later
-- ⭐ **Book Reviews & Star Ratings** — Rate books, see what others loved
+
+- 🔍 Catalog Search — Find books by title, author, or genre in seconds
+- 📖 Reading List — Save books you want to read later
+- ⭐ Book Reviews & Star Ratings — Rate books, see what others loved
 
 ### For Members:
-- 📚 **Borrow Tracking** — See what you borrowed, when it's due
-- 💸 **Fines Made Fair** — R5 per day late, shown clearly. No surprises.
-- 🔥 **Reading Streak** — Keep your streak alive. Small wins, every day.
+
+- 📚 Borrow Tracking — See what you borrowed, when it's due
+- 💸 Fines Made Fair — R5 per day late, shown clearly. No surprises.
+- 🔥 Reading Streak — Keep your streak alive. Small wins, every day.
 
 ### For Librarians:
-- 🛡️ **Secure Auth with JWT + Admin Guard** — Only admins can manage books & users
-- 📊 **Admin Dashboard** — Books, members, loans, fines — all in one place
-- 🏫 **Space Booking with Conflict Check** — Book a study space, no double-booking. If it's taken, it tells you.
+
+- 🛡️ Secure Auth with JWT + Admin Guard — Only admins can manage books & users
+- 📊 Admin Dashboard — Books, members, loans, fines — all in one place
+- 🏫 Space Booking with Conflict Check — Book a study space, no double-booking. If it's taken, it tells you.
 
 ---
 
@@ -63,8 +66,8 @@ No need to sign up, just log in:
 
 You need 2 terminals — one for Frontend, one for Backend.
 
-### 1. Frontend
+### 1. Frontend (client)
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
