@@ -63,6 +63,19 @@ Tip: Log in as Librarian to see the Admin Dashboard. Log in as User to see Readi
 - 🏫 Space Booking with Conflict Check — Book a study space, no double-booking. If it's taken, it tells you.
 
 ---
+## 🧪 Testing
+
+Manual testing was done on the live deployed site:
+
+- Login with valid credentials - Works ✅
+- Dashboard loads all stats - Works ✅
+- View Books Catalogue - Works ✅
+- Search books by title - Works ✅
+- View Members list - Works ✅
+- Add new book - Works ✅
+- Add new member - Works ✅
+
+Tested on Chrome mobile and desktop.
 
 ## 🛠️ Tech Stack
 
