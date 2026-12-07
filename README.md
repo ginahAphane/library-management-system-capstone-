@@ -1,36 +1,56 @@
-# Alexandra Community Library - Library Management System
-SDG 4: Quality Education
-Solo Capstone by Aphane Ginah — Alexandra, Gauteng
+# 📚 Alexandra Community Library
+### Library Management System
 
-## Live Links
-Frontend: [paste your Vercel link when you have it]
-Backend: [paste your Render link when you have it]
+**SDG 4: Quality Education | Solo Capstone by Aphane Ginah — Alexandra, Gauteng**
 
-## Demo Login
-Librarian: librarian@test.com / password123
-User: user@test.com / password123
+> A library that fits in your pocket. Built for my community, by someone from my community.
 
-## Features
-- Catalog search by title, author, genre
-- Auth with JWT + Admin guard
-- Reading List
-- Borrow Tracking + Fines (R5 per day late) + Reading Streak
-- Space Booking with conflict check
-- Admin Dashboard
-- Advanced Feature: Book Reviews & Star Ratings
+In Alexandra, getting to a library shouldn't be hard. This app lets our community search books, borrow, reserve space, and keep reading — even from a phone.
 
-## How to run locally
-Frontend:
+**Live Links**
+- **Frontend:** https://library-management-system-capstone-azure.vercel.app
+- **Backend:** https://library-management-system-capstone-4.onrender.com
+
+---
+
+## 🔑 Try It Now - Demo Login
+
+No need to sign up, just log in:
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Librarian / Admin** | librarian@test.com | password123 |
+| **Member / User** | user@test.com | password123 |
+
+> Tip: Log in as Librarian to see the Admin Dashboard. Log in as User to see Reading List + Borrowing.
+
+---
+
+## ✨ What It Can Do
+
+**For Everyone:**
+- 🔍 **Catalog Search** — Find books by title, author, or genre in seconds
+- 📖 **Reading List** — Save books you want to read later
+- ⭐ **Book Reviews & Star Ratings** — Rate books, see what others loved
+
+**For Members:**
+- 📚 **Borrow Tracking** — See what you borrowed, when it's due
+- 💸 **Fines Made Fair** — R5 per day late, shown clearly. No surprises.
+- 🔥 **Reading Streak** — Keep your streak alive. Small wins, every day.
+
+**For Librarians:**
+- 🛡️ **Secure Auth with JWT + Admin Guard** — Only admins can manage books & users
+- 📊 **Admin Dashboard** — Books, members, loans, fines — all in one place
+- 🏫 **Space Booking with Conflict Check** — Book a study space, no double-booking. If it's taken, it tells you.
+
+---
+
+## 🚀 How To Run Locally
+
+**You need 2 terminals — one for Frontend, one for Backend.**
+
+### 1. Frontend
+```bash
 cd client
 npm install
 npm run dev
-
-Backend:
-cd api
-npm install
-npx prisma generate
-npm run start:dev
-
-## Tests
-cd api
-npm test
