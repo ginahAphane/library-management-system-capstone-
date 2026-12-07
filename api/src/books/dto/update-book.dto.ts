@@ -1,3 +1,8 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateBookDto } from './create-book.dto';
-export class UpdateBookDto extends PartialType(CreateBookDto) {}
+import { IsInt, IsOptional, IsString } from 'class-validator';
+export class UpdateBookDto {
+  @IsString() @IsOptional() title?: string;
+  @IsString() @IsOptional() author?: string;
+  @IsString() @IsOptional() isbn?: string;
+  @IsInt() @IsOptional() publishedYr?: number;
+  @IsString() @IsOptional() genreId?: string;
+}
