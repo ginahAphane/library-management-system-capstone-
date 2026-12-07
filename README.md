@@ -18,16 +18,16 @@ In Alexandra, getting to a library shouldn't be hard. This app lets our communit
 ## 📸 Screenshots
 
 ### Login
-![Login](screenshot-login.png)
+![Login](screenshot-IMG_5177.png)
 
 ### Home / Dashboard
-![Home](screenshot-home.png)
+![Home](screenshot-IMG_5178.png)
 
 ### Books Catalogue
-![Catalog](screenshot-catalog.png)
+![Catalog](screenshot-IMG_5173.png)
 
 ### Members
-![Members](screenshot-members.png)
+![Members](screenshot-IMG_5174.png)
 
 ## 🔑 Try It Now - Demo Login
 
