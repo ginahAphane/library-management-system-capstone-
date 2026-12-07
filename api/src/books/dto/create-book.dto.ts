@@ -2,5 +2,7 @@ import { IsInt, IsNotEmpty, IsString } from 'class-validator';
 export class CreateBookDto {
   @IsString() @IsNotEmpty() title: string;
   @IsString() @IsNotEmpty() author: string;
-  @IsInt() genreId: number;
+  @IsString() @IsNotEmpty() isbn: string;
+  @IsInt() publishedYr: number;
+  @IsString() @IsNotEmpty() genreId: string;
 }
