@@ -9,13 +9,25 @@ In Alexandra, getting to a library shouldn't be hard. This app lets our communit
 ---
 
 ## Live Links
-
 **Frontend:** https://library-management-system-capstone-azure.vercel.app
 **Backend:** https://library-management-system-capstone-4.onrender.com
 
 > ⚠️ Note: Backend is on Render Free tier, so first load may take ~50 seconds while it wakes up. Please wait and refresh if needed.
 
 ---
+## 📸 Screenshots
+
+### Login
+![Login](screenshot-login.png)
+
+### Home / Dashboard
+![Home](screenshot-home.png)
+
+### Books Catalogue
+![Catalog](screenshot-catalog.png)
+
+### Members
+![Members](screenshot-members.png)
 
 ## 🔑 Try It Now - Demo Login
 
