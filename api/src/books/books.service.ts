@@ -1,15 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { CreateBookDto } from './dto/create-book.dto';
-import { UpdateBookDto } from './dto/update-book.dto';
-import { CreateGenreDto } from './dto/create-genre.dto';
-import { UpdateGenreDto } from './dto/update-genre.dto';
 
 @Injectable()
 export class BooksService {
   constructor(private prisma: PrismaService) {}
 
-  async findAll({ genreId, search, page, limit }: { genreId?: number; search?: string; page: number; limit: number }) {
+  async findAll({ genreId, search, page, limit }: { genreId?: string; search?: string; page: number; limit: number }) {
     const skip = (page - 1) * limit;
     const where: any = {};
     if (genreId) where.genreId = genreId;
@@ -20,46 +16,46 @@ export class BooksService {
       ];
     }
     const [data, total] = await Promise.all([
-      this.prisma.book.findMany({ where, skip, take: limit, include: { genre: true }, orderBy: { createdAt: 'desc' } }),
+      this.prisma.book.findMany({ where, skip, take: limit, include: { genre: true }, orderBy: { title: 'asc' } }),
       this.prisma.book.count({ where }),
     ]);
     return { data, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
-  async findOne(id: number) {
+  async findOne(id: string) {
     const book = await this.prisma.book.findUnique({ where: { id }, include: { genre: true } });
     if (!book) throw new NotFoundException('Book not found');
     return book;
   }
 
-  create(dto: CreateBookDto) { return this.prisma.book.create({ data: dto }); }
+  create(dto: any) { return this.prisma.book.create({ data: dto }); }
 
-  async update(id: number, dto: UpdateBookDto) {
+  async update(id: string, dto: any) {
     await this.findOne(id);
     return this.prisma.book.update({ where: { id }, data: dto });
   }
 
-  async remove(id: number) {
+  async remove(id: string) {
     await this.findOne(id);
     return this.prisma.book.delete({ where: { id } });
   }
 
   findAllGenres() { return this.prisma.genre.findMany(); }
 
-  async findOneGenre(id: number) {
+  async findOneGenre(id: string) {
     const genre = await this.prisma.genre.findUnique({ where: { id } });
     if (!genre) throw new NotFoundException('Genre not found');
     return genre;
   }
 
-  createGenre(dto: CreateGenreDto) { return this.prisma.genre.create({ data: dto }); }
+  createGenre(dto: any) { return this.prisma.genre.create({ data: dto }); }
 
-  async updateGenre(id: number, dto: UpdateGenreDto) {
+  async updateGenre(id: string, dto: any) {
     await this.findOneGenre(id);
     return this.prisma.genre.update({ where: { id }, data: dto });
   }
 
-  async removeGenre(id: number) {
+  async removeGenre(id: string) {
     await this.findOneGenre(id);
     return this.prisma.genre.delete({ where: { id } });
   }
